@@ -23,8 +23,6 @@ Object.assign(spec,left);
 }
 if(name==='scatter'){
 const plot=spec.hconcat[0],points=plot.layer[0];
-const conferenceColors=["#003594","#0085CA","#003087","#C8102E","#2D6CC0","#6F2DBD","#F28C28","#8C8C8C"];
-for(const panel of spec.hconcat)for(const layer of panel.layer||[]){const color=layer.encoding?.color;if(color?.field==='conference'&&color.scale){color.scale.range=conferenceColors.slice();}}
 plot.title={text:'Draft slot vs. games started',subtitle:['Does draft position relate to starting opportunities?','Dashed curve: LOESS trend for drafted players'],anchor:'middle',frame:'group',orient:'top',fontSize:17,fontWeight:'bold',subtitleFontSize:13,subtitleLineHeight:17,subtitlePadding:6,offset:12};
 const anno={mark:{type:'text',align:'left',dx:9,dy:-9,fontSize:12,fontWeight:'bold',color:'#00274c',stroke:'white',strokeWidth:0.25},transform:[...(points.transform||[]),{filter:"datum.player === 'Puka Nacua'"}],encoding:{x:JSON.parse(JSON.stringify(points.encoding.x)),y:JSON.parse(JSON.stringify(points.encoding.y)),text:{value:'Puka Nacua · Pick 177'},opacity:JSON.parse(JSON.stringify(points.encoding.opacity||{value:1}))}};
 if(points.data)anno.data=points.data;
